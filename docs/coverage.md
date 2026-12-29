@@ -9,7 +9,7 @@ and blocked work share the menu-row component rather than separate renderers.
 Paint geometry and background layers follow the original selectors in
 `b5-decomp-server/web/app.css` (`.title-live`, `.paint-button`,
 `.destination-label`, `.filter-tabs`, `.players-heading`) and
-`BP-work-server/bp_work_server/static/app.css` (`.explorer-tabs`, `.filter`,
+the original dashboard styles now in `src/dashboard/` (`.explorer-tabs`, `.filter`,
 `.badge`, `.download-group`, `.dv-*`). The white strips preserve their source
 aspect ratio; the red paint retains its RGB grunge instead of a flat mask.
 Developer controls use the original Oswald face. See the component reference
@@ -57,6 +57,11 @@ control and viewport tests do not establish that visual alignment.
 | Game UI texture and decal inventory | `#artwork`; source paths and SHA-256 in `assets/provenance.json` |
 
 ## Working application examples
+
+[Reconstruction dashboard](../gallery/dashboard.html) demonstrates the
+optional preset. The license and map consume the same HTML fragments used
+by BP-work-server. The scope switch, timeline controls and interactive
+checkpoints run entirely on sample data.
 
 `gallery/examples.html` composes the library into two sample applications:
 

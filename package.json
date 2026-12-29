@@ -1,6 +1,6 @@
 {
   "name": "b5-decomp-webui",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shared web UI framework for the Burnout Paradise decompilation ecosystem.",
   "type": "module",
   "license": "MIT",
@@ -20,6 +20,12 @@
       "types": "./dist/download-designs.d.ts",
       "import": "./dist/download-designs.js"
     },
+    "./dashboard": {
+      "types": "./dist/dashboard.d.ts",
+      "import": "./dist/dashboard.js"
+    },
+    "./dashboard-fragments.json": "./dist/dashboard-fragments.json",
+    "./dashboard.css": "./dist/dashboard.css",
     "./style.css": "./dist/b5-ui.css",
     "./download-designs.css": "./dist/download-designs.css",
     "./tokens": "./tokens/paradise.tokens.json",

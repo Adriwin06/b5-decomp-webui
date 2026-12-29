@@ -517,3 +517,41 @@ The catalog's source snippets use example IDs and paths. Keep IDs unique when
 combining specimens. Gallery-only controls marked `data-demo-*`, treatment
 pickers, and sample data handlers illustrate application behavior; they are not
 backend integrations or additional framework APIs.
+
+## Reconstruction dashboard
+
+[Working example](../gallery/dashboard.html) · [Types](../dist/dashboard.d.ts)
+
+This is a full-page preset. Apply `b5-ui b5-dashboard` to the HTML element
+and load `dashboard.css` after the core. Import from `b5-decomp-webui/dashboard`
+or the deployed `dashboard.js`. Importing the module has no side effects.
+Initialize each control once per page.
+
+The optional `dashboard-fragments.json` contains static, trusted HTML.
+Place `license-chip` in the header, `license-card` after the header,
+`status-symbols` once in the body and `circuit` beside the phases. Consumers
+supply their own escaped labels and live data. The included IDs are unique
+within one dashboard and also serve as hooks for server rendering.
+
+- `createLicense({ chip, card, header, summary })` manages the popover and
+  reveals the chip when the summary scrolls behind the header. Pass the
+  display strings to its `update` method. Badges are L, D, C, B, A, B5 and
+  Elite. Omit the gap for a completed or unmeasured build. Use `setProgress`
+  for each meter.
+- `createRoadmap(root)` connects the circuit's six signs to matching
+  `details.phase` elements. Each milestone `li[id]` gets a checkpoint on
+  its SVG leg. Supply `tabindex="-1"` on the rows for focus transfer.
+  Call the returned function with a phase and optional row for deep links.
+- `initTargetChoosers(choosers, header)` places the build menus and handles
+  outside dismissal and Escape. `foldExplanations(notes)` and
+  `foldList(list, rows, count, noun)` support the compact layout.
+- `createHistoryChart(options)` binds the Range, Mode, Picker, Count,
+  Chart and Legend elements identified by the given ID prefix. Call
+  `update(points, series)` with chronological measurements. For matching
+  runs use `matchingPoints(runs)` and `matchingSeries('all' | 'game')`.
+- `renderTicker(track, items, empty)` displays title and detail strings.
+  The host decides which events to show and formats relative times.
+
+The optional map scripts expose `BPProgressMap.MapController` and
+`BPX360Tree.TreeController`. Load them only on pages that show those views.
+They use consumer-provided snapshots and callbacks.

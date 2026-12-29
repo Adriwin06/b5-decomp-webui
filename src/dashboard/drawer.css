@@ -1,0 +1,690 @@
+/* ---------- Detail drawer (the shared native drawer) ---------- */
+/* The library's leaning drawer (its slanted edge is --b5-drawer-cut): the views below
+   fill its body, which scrolls under the title plate. */
+.wp-drawer {
+  width: min(660px, 100%);
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.wp-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.wp-drawer > .b5-dialog__header {
+  flex: none;
+  align-items: flex-start;
+  padding: 20px 22px 18px calc(var(--b5-drawer-cut) + 18px);
+}
+
+.drawer-titlebar {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.drawer-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-titlebar h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.wp-drawer .b5-back,
+.wp-drawer .b5-close--game {
+  flex: none;
+}
+
+.drawer-body {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 24px 36px calc(var(--b5-drawer-cut) + 12px);
+}
+
+/* In the drawer the body scrolls the whole tree: no box inside the box. */
+.wp-drawer .file-tree {
+  max-height: none;
+  overflow: visible;
+}
+
+.detail-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tag {
+  display: inline-flex;
+  padding: 3px 11px;
+  font: 600 11px var(--font-head);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.goal-tag {
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold);
+}
+
+.detail-section {
+  margin-bottom: 22px;
+}
+
+/* the library's hatched drawer heading (b5-drawer-heading) does the rest */
+.detail-section-title {
+  margin-bottom: 12px;
+}
+
+.kv {
+  display: flex;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.kv-label {
+  flex: none;
+  width: 124px;
+  padding-top: 2px;
+  color: var(--muted);
+  font: 10.5px/1.6 var(--font-mono);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.kv-value {
+  flex: 1;
+  word-break: break-word;
+}
+
+.actor-stack {
+  display: grid;
+  gap: 2px;
+}
+
+.contributor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.contributor-main {
+  min-width: 0;
+}
+
+/* car-stat bars, like the license's: slanted segments lit up to the value */
+.contributor-meter,
+.profile-bar {
+  height: 9px;
+  overflow: hidden;
+  background: #ffffff17;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent 0 5%);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent 0 5%);
+  transform: skewX(-14deg);
+}
+
+.contributor-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--green));
+}
+
+.dep-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+.dep-row:hover {
+  background: var(--surface-hover);
+}
+
+.dep-row.clickable {
+  cursor: pointer;
+}
+
+.dep-name {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+/* a unit's file under its facts, wrapping at its slashes */
+.tu-path {
+  display: block;
+  margin-top: 3px;
+  color: var(--faint);
+  font: 11px/1.45 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.goal-tu-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.goal-tu-row {
+  align-items: flex-start;
+}
+
+.goal-tu-row .b5-ribbon {
+  flex: none;
+}
+
+.dep-weight {
+  flex: none;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+.file-link {
+  cursor: pointer;
+}
+
+.zip-summary {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.zip-summary-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* the function browser inside the drawer: filter, sort, rows collapsed until clicked */
+.fb-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.fb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fb-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-sort {
+  width: auto;
+}
+
+.fb-count {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fb-list {
+  display: grid;
+  gap: 4px;
+}
+
+.fb-row {
+  border: 1px solid var(--line-soft);
+  background: var(--surface-2);
+}
+
+.fb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.fb-row.no-body .fb-head {
+  cursor: default;
+}
+
+.fb-head:hover {
+  background: var(--surface-hover);
+}
+
+.fb-head .dep-name {
+  flex: 1 1 260px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fb-caret {
+  flex-shrink: 0;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid var(--faint);
+  transition: transform 0.12s ease;
+}
+
+.fb-row.no-body .fb-caret {
+  visibility: hidden;
+}
+
+.fb-row.open .fb-caret {
+  transform: rotate(90deg);
+}
+
+.fb-body {
+  display: none;
+  padding: 2px 12px 10px 24px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.fb-row.open .fb-body {
+  display: block;
+}
+
+.fb-body .audit-findings {
+  margin-top: 8px;
+}
+
+/* profile drawer */
+.profile-external {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border: 1px solid color-mix(in srgb, var(--blue) 42%, transparent);
+  background: color-mix(in srgb, var(--blue) 14%, transparent);
+  color: #cfe6ff;
+  font: 600 11px var(--font-head);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* the profile's figures: the shared summary tiles, leaning in the drawer */
+.profile-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px 14px;
+  margin: 0 6px 22px;
+}
+
+.profile-metrics .b5-summary {
+  min-width: 0;
+  padding: 12px 16px;
+}
+
+/* The profile's activity: columns on a real calendar, round gridlines with their values,
+   time labels under the bars and a readout plate naming the bar in hand. The bars stand
+   upright and only their caps lean, like the drawer; the busiest one is gold. */
+.activity {
+  margin: 2px 0 0;
+}
+
+.activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0 2px 10px;
+}
+
+.activity-title {
+  color: var(--text);
+  font: 600 13.5px var(--font-body);
+}
+
+.activity-range {
+  color: var(--faint);
+  font: 11px var(--font-mono);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.activity-chart {
+  --activity-h: 150px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: var(--activity-h) 28px;
+  column-gap: 10px;
+  padding: 28px 18px 6px 12px;
+  background: linear-gradient(180deg, #ffffff06, transparent 70%), var(--surface-2);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+.activity-y {
+  position: relative;
+  grid-area: 1 / 1;
+  color: var(--faint);
+  font: 11px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-y > span {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--at) * 100%);
+  transform: translateY(50%);
+}
+
+.activity-frame {
+  position: relative;
+  grid-area: 1 / 2;
+}
+
+/* the baseline, over the feet of the bars */
+.activity-frame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: #ffffff4d;
+  pointer-events: none;
+}
+
+.activity-grid > i {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--at) * 100%);
+  height: 1px;
+  background: #ffffff14;
+}
+
+.activity-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.activity-bars:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Each column is the whole slot, so the pointer never has to land on a thin bar. */
+.activity-col {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.activity-col::before {
+  content: "";
+  position: absolute;
+  inset: 0 1px;
+  background: linear-gradient(180deg, #ffffff03, #ffffff17);
+  opacity: 0;
+}
+
+/* the bar in hand: a lit slot and a gold marker under its foot */
+.activity-col::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: min(22px, 72%);
+  height: 3px;
+  background: var(--gold);
+  opacity: 0;
+  transform: translateX(-50%) skewX(-35deg);
+}
+
+.activity-col.is-shown::before,
+.activity-col.is-shown::after {
+  opacity: 1;
+}
+
+.activity-bar {
+  position: relative;
+  width: min(22px, 72%);
+  height: max(3px, calc(var(--v) * 100%));
+  background: linear-gradient(180deg, #ff545b, var(--red) 38%, #9c141a);
+  clip-path: polygon(0 min(6px, 40%), 100% 0, 100% 100%, 0 100%);
+}
+
+.activity-col.is-peak .activity-bar {
+  background: linear-gradient(180deg, #ffe39a, var(--gold) 38%, #a97a26);
+}
+
+.activity-col.is-shown:not(.is-peak) .activity-bar {
+  filter: brightness(1.25);
+}
+
+.activity-peak {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: calc(var(--x) * 100%);
+  transform: translateX(-50%);
+  color: var(--gold);
+  font: 700 12px/1 var(--font-mono);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.activity-x {
+  position: relative;
+  grid-area: 2 / 2;
+  color: var(--muted);
+  font: 11px/1 var(--font-mono);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.activity-x > span {
+  position: absolute;
+  top: 13px;
+  left: calc(var(--x) * 100%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.activity-x > span::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  width: 1px;
+  height: 6px;
+  background: #ffffff4d;
+}
+
+/* near either end a label hangs inward from its bar instead of centring on it */
+:is(.activity-x > span, .activity-peak).is-start {
+  transform: none;
+}
+
+:is(.activity-x > span, .activity-peak).is-end {
+  transform: translateX(-100%);
+}
+
+.activity-x > span.is-start::before {
+  left: 0;
+}
+
+.activity-x > span.is-end::before {
+  left: auto;
+  right: 0;
+}
+
+/* the readout plate: the period in gold, its count large */
+.activity-readout {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-height: 50px;
+  margin: 12px 8px 0;
+  padding: 10px 18px;
+}
+
+.activity-readout::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-left: 4px solid var(--red);
+  background: linear-gradient(90deg, #3a1216, #1a1212 55%, var(--surface-2));
+  transform: skewX(-10deg);
+}
+
+.activity-when {
+  color: var(--gold);
+  font: italic 16px/1.2 var(--font-display);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.activity-tag {
+  padding: 2px 7px;
+  color: #1c1408;
+  background: var(--gold);
+  font: 700 10px/1.3 var(--font-mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+}
+
+.activity-tag[hidden],
+.activity-days:empty {
+  display: none;
+}
+
+.activity-value {
+  margin-left: auto;
+  color: #fff;
+  font: italic 26px/1 var(--font-display);
+}
+
+.activity-unit {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.activity-days {
+  color: var(--faint);
+  font: 11px var(--font-mono);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.activity-note {
+  margin: 12px 4px 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .activity-chart {
+    --activity-h: 128px;
+    column-gap: 8px;
+    padding: 26px 12px 4px 8px;
+  }
+
+  .activity-readout {
+    margin-inline: 4px;
+    padding: 8px 14px;
+  }
+
+  .activity-value {
+    font-size: 22px;
+  }
+}
+
+@media (forced-colors: active) {
+  .activity-bar {
+    background: CanvasText;
+  }
+
+  .activity-col:is(.is-peak, .is-shown) .activity-bar {
+    background: Highlight;
+  }
+
+  .activity-grid > i,
+  .activity-frame::after {
+    background: GrayText;
+  }
+}
+
+.profile-bar-row {
+  display: grid;
+  gap: 6px;
+  padding: 7px 0;
+}
+
+.profile-bar-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.profile-bar-name {
+  min-width: 0;
+  color: var(--text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.profile-bar-value {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+
+.profile-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red-bright), var(--gold));
+}
+
+.profile-event-row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.profile-event-row:last-child {
+  border-bottom: 0;
+}
+
+.profile-event-row.clickable {
+  cursor: pointer;
+}
+
+.profile-event-time {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}

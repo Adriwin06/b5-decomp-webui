@@ -1,0 +1,227 @@
+/* The long half of a section's name in the navigation ("Byte matching"), which a phone
+   leaves out (phone.css). Not the section number the library styles and hides. */
+.b5-site-nav a > .wp-nav-long {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* The buttons that open a folded explanation or list, and the tabs that put the work lists
+   in one place, exist for the phone layout only. */
+.wp-more,
+.wp-work-tabs {
+  display: none;
+}
+
+/* Crash FM runs under the stat strip, the page's width. */
+.wp-ticker {
+  margin-top: 40px;
+}
+
+/* The sections' own layouts follow the page's width (the @container rules below). */
+.wp-sections {
+  container: wp-sections / inline-size;
+}
+
+/* A heading inside a section, in the stat strip's label type. */
+.wp-subhead {
+  margin: 0;
+  color: var(--b5-color-soft);
+  font: italic 15px/1.3 var(--font-display);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.wp-section > .b5-section-header {
+  flex-wrap: wrap;
+}
+
+.wp-build .wp-download {
+  margin: 12px 0 10px;
+}
+
+.wp-build #subtitle {
+  display: block;
+}
+
+main a:not([class]),
+.wp-drawer a:not([class]) {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+main a:not([class]):hover,
+.wp-drawer a:not([class]):hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted-text {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.empty {
+  padding: 22px 18px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+/* ---------- Headline metrics: three rings on the shared stat strip ---------- */
+.wp-metrics {
+  margin-top: 0;
+}
+
+.wp-metric {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wp-metric__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.wp-ring {
+  width: 124px;
+  height: 124px;
+}
+
+.wp-ring.big {
+  width: 188px;
+  height: 188px;
+}
+
+.wp-ring .b5-ring__track {
+  stroke-width: 10;
+}
+
+.wp-ring .b5-ring__label strong {
+  font-size: 30px;
+}
+
+.wp-ring.big .b5-ring__label strong {
+  font-size: 40px;
+}
+
+/* Side by side, the three columns tighten together as the window narrows (gutters, rings,
+   the gap between ring and text), so each headline total stays on one line. */
+@media (min-width: 1151px) {
+  .wp-metrics {
+    --b5-stat-gutter: clamp(12px, 1.1vw, 18px);
+  }
+
+  .wp-metric {
+    gap: clamp(12px, 1.1vw, 18px);
+  }
+
+  .wp-metric .wp-ring {
+    width: clamp(108px, 8.6vw, 124px);
+    height: clamp(108px, 8.6vw, 124px);
+  }
+
+  .wp-metric .wp-ring .b5-ring__label strong {
+    font-size: clamp(26px, 2.1vw, 30px);
+  }
+}
+
+.metric-total {
+  margin-top: 2px;
+  color: var(--text);
+  font: italic 22px/1.3 var(--font-display);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.metric-note {
+  display: block;
+  margin-top: 3px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* one arc per state; the first (the "good" state) glows, the rest sit flat */
+.ring-seg {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: butt;
+  transition: stroke-dasharray 700ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ring-seg.lead {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.18));
+}
+.ring-seg.hot {
+  filter: brightness(1.35);
+}
+.seg-green { stroke: var(--green); }
+.seg-purple { stroke: var(--purple); }
+.seg-gold { stroke: var(--gold); }
+.seg-blue { stroke: var(--blue); }
+.seg-red { stroke: var(--red-bright); }
+.seg-amber { stroke: var(--orange); }
+.seg-crimson { stroke: var(--red-deep); }
+.seg-grey { stroke: var(--grey); }
+.seg-dim { stroke: var(--dim); }
+.sw-green { background: var(--green); }
+.sw-purple { background: var(--purple); }
+.sw-gold { background: var(--gold); }
+.sw-blue { background: var(--blue); }
+.sw-red { background: var(--red-bright); }
+.sw-amber { background: var(--orange); }
+.sw-crimson { background: var(--red-deep); }
+.sw-grey { background: var(--grey); }
+.sw-dim { background: var(--dim); }
+
+.legend {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.legend-row {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+}
+
+.legend-row .sw {
+  width: 10px;
+  height: 10px;
+  clip-path: polygon(2px 0, 100% 0, calc(100% - 2px) 100%, 0 100%);
+}
+
+.legend-row .lg-label {
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.legend-row .lg-n,
+.legend-row .lg-pct {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.legend-row .lg-n {
+  color: var(--text);
+}
+
+.legend-row .lg-pct {
+  min-width: 42px;
+  color: var(--faint);
+  text-align: right;
+}
+
+/* The external status: no shared tone carries it, so the dashboard adds one. */
+.b5-ribbon[data-tone="external"] {
+  --b5-ribbon-bg: #b294df29;
+  --b5-ribbon-text: #e3d4fa;
+}

@@ -34,6 +34,11 @@ deploy key that can only hand the server a bundle: `tools/server/b5-webui-deploy
 installed there as the key's forced command, unpacks it as a new release and switches
 to it, keeping the last five.
 
+The [reconstruction dashboard](gallery/dashboard.html) demonstrates the optional
+dashboard preset with sample measurements, seven license ranks and a keyboard
+navigable route. The preset has its own stylesheet and module. Applications
+using only the core, including Paradise Online, keep their current styles.
+
 ## Use the library
 
 ```sh

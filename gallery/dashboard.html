@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="b5-ui b5-dashboard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconstruction dashboard · B5 Decomp Web UI</title>
+  <link rel="icon" href="../dist/assets/burnoutdecomp-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/b5-ui.css">
+  <link rel="stylesheet" href="../dist/dashboard.css">
+  <script type="module" src="./dashboard.js"></script>
+</head>
+<body class="b5-page">
+  <div id="origin"></div>
+  <div class="b5-scenery" aria-hidden="true"></div>
+  <header class="b5-site-header b5-shell">
+    <a class="b5-brand" href="./">
+      <img class="b5-brand__mark" alt="" src="../dist/assets/burnoutdecomp-mark-v2.1.png">
+      <span>B5 Decomp<span class="b5-brand__subtitle">Component gallery</span></span>
+    </a>
+    <nav class="b5-site-nav" aria-label="Examples">
+      <a href="#history">History</a><a href="#roadmap">Roadmap</a><a href="./">All components</a>
+    </nav>
+  </header>
+  <main class="b5-shell wp-main" data-b5-density="compact">
+    <section id="history" class="wp-section">
+      <div class="history-head">
+        <div>
+          <div class="b5-eyebrow">Sample data / Reconstruction</div>
+          <h1 class="b5-heading">Matching history<span class="b5-accent">.</span></h1>
+        </div>
+        <details class="target-chooser" id="historyChooser">
+          <summary id="choose-rank">Choose a license</summary>
+          <nav aria-label="License samples"></nav>
+        </details>
+      </div>
+      <p class="history-intro">Choose a rank and open the license in the header. Switch the chart scope to compare the same runs with and without library code.</p>
+      <div class="history-scope">
+        <div class="history-span" id="sampleCount"></div>
+        <button class="bm-switch" id="scope" type="button" role="switch" aria-checked="false" aria-label="Our code only" aria-controls="sampleChart">
+          <span class="bm-switch__label" data-state="off">Whole executable</span>
+          <span class="bm-switch__track" aria-hidden="true"><span class="bm-switch__thumb"></span></span>
+          <span class="bm-switch__label" data-state="on">Our code</span>
+        </button>
+      </div>
+      <section class="b5-panel b5-panel--board evo-board" aria-label="History">
+        <div class="b5-panel__header">
+          <span class="b5-board__label"><span class="b5-dot"></span>Chart</span>
+          <div class="b5-board__tools evo-controls">
+            <div class="b5-filter-group b5-filter-group--paint" id="sampleRange" role="group" aria-label="Date range">
+              <button class="b5-filter" data-b5-value="7" aria-pressed="false">7 days</button>
+              <button class="b5-filter" data-b5-value="0" aria-pressed="true">All</button>
+            </div>
+            <div class="b5-filter-group b5-filter-group--paint" id="sampleMode" role="group" aria-label="Scale">
+              <button class="b5-filter" data-b5-value="count" aria-pressed="false">Counts</button>
+              <button class="b5-filter" data-b5-value="share" aria-pressed="true">Shares</button>
+            </div>
+          </div>
+        </div>
+        <div class="b5-panel__body">
+          <div class="evo-picker" id="samplePicker"></div>
+          <div class="evo-chart" id="sampleChart"></div>
+          <div class="evo-legend" id="sampleLegend"></div>
+          <div class="history-inspector">
+            <input id="inspect" type="range" min="0" max="0" aria-label="Inspect sample run" hidden>
+            <output id="stamp" for="inspect"></output>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section id="roadmap" class="wp-section">
+      <div class="b5-section-header" data-b5-index="02">
+        <h2 class="b5-heading">Roadmap<span class="b5-accent">.</span></h2>
+        <button class="road-link" id="expandPhases" aria-controls="phases" hidden>Expand all</button>
+      </div>
+      <div class="road-layout">
+        <div class="phases" id="phases"></div>
+      </div>
+      <aside class="beta" id="paradise-recombined">
+        <div class="b5-eyebrow">Finish line</div>
+        <h2>Paradise <em>Recombined</em></h2>
+        <a class="road-link" href="./">Return to the component gallery ↑</a>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

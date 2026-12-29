@@ -309,7 +309,7 @@ Key=<span class="b5-code__value">YOUR_SERVER_KEY</span></code></pre><div class="
     id: 'footers', title: 'Footers & project links', category: 'identity',
     summary: 'A shared finish for the public site and its supporting tools.',
     keywords: 'footer version branding project links community legal attribution',
-    markup: `<footer class="b5-site-footer"><a class="b5-site-footer__brand" href="./examples.html">PARADISE ONLINE <span>/</span> BUILT FOR THE COMMUNITY</a><div class="b5-site-footer__meta"><span>v0.2.0</span><span>·</span><a href="../THIRD_PARTY.md">Attribution ↗</a></div></footer>`
+    markup: `<footer class="b5-site-footer"><a class="b5-site-footer__brand" href="./examples.html">PARADISE ONLINE <span>/</span> BUILT FOR THE COMMUNITY</a><div class="b5-site-footer__meta"><span>v0.2.1</span><span>·</span><a href="../THIRD_PARTY.md">Attribution ↗</a></div></footer>`
   },
   {
     id: 'artwork', title: 'Shared artwork & decals', category: 'identity', wide: true,

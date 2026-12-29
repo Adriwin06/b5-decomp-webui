@@ -60,6 +60,36 @@ export function compileTokens(document) {
   }).join('\n');
 }
 
+// This full-page preset is opt-in. The core entry points also serve Paradise
+// Online, which has its own layout, theme overrides and application state.
+async function buildDashboard(output, banner) {
+  const src = path.join(root, 'src/dashboard');
+  const read = name => readFile(path.join(src, name), 'utf8');
+  const parts = [
+    'base', 'license', 'chrome', 'explorer', 'matching', 'history', 'drawer', 'viewport',
+    'phone', 'reconstruction', 'roadmap', 'project-layout', 'controls'
+  ];
+  const styles = await Promise.all(parts.map(async name => {
+    const css = await read(name + '.css');
+    return name === 'phone' ? `@media (max-width: 680px) {\n${css}}\n` : css;
+  }));
+  await writeFile(path.join(output, 'dashboard.css'),
+    banner + '@scope (html.b5-ui.b5-dashboard) {\n' + styles.join('\n') + '}\n');
+  // Shared by the server renderer and the gallery. No client-side fetch is
+  // needed on the dashboard, including on the first paint without JavaScript.
+  const fragments = {};
+  for (const name of ['status-symbols', 'license-chip', 'license-card', 'circuit']) {
+    fragments[name] = (await read(name + '.html')).trim();
+  }
+  await writeFile(path.join(output, 'dashboard-fragments.json'), JSON.stringify(fragments, null, 2) + '\n');
+  const chart = await read('history-chart.js');
+  await writeFile(path.join(output, 'history-chart.js'), chart.replace('"../index.js"', '"./b5-ui.js"'));
+  for (const file of ['dashboard.js', 'dashboard.d.ts', 'progress-map.js', 'x360-tree.js',
+    'd3-hierarchy.min.js', 'd3-hierarchy.LICENSE']) {
+    await copyFile(path.join(src, file), path.join(output, file));
+  }
+}
+
 export async function build() {
   const output = path.join(root, 'dist');
   await mkdir(path.join(output, 'assets'), { recursive: true });
@@ -87,6 +117,7 @@ export async function build() {
   for (const entry of await readdir(path.join(root, 'assets'), { withFileTypes: true })) {
     if (entry.isFile()) await copyFile(path.join(root, 'assets', entry.name), path.join(output, 'assets', entry.name));
   }
+  await buildDashboard(output, banner);
   await copyFile(path.join(root, 'LICENSE'), path.join(output, 'LICENSE'));
   await copyFile(path.join(root, 'THIRD_PARTY.md'), path.join(output, 'THIRD_PARTY.md'));
   console.log(`Built b5-decomp-webui v${version} -> dist/`);

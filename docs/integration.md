@@ -65,6 +65,11 @@ in the app, and the UI package knows nothing about `/v1/dashboard`.
 git submodule update --remote web/ui   # then add new files to src/web.rs and commit
 ```
 
+Keep the Online pin independent from the progress dashboard. The core entry
+points never import the optional dashboard modules. The Rust test checks
+the entire export, including unused files. When deliberately advancing that
+pin, reconcile its asset list with the new export and run the Rust tests.
+
 The server's Content Security Policy (`script-src 'self'; style-src 'self'`) needs no
 exception: the module is loaded from the same origin and sets styles through the CSSOM.
 
@@ -74,8 +79,20 @@ The progress dashboard serves the `dist` submodule at `bp_work_server/static/b5-
 from its static mount, which asks browsers to revalidate those files
 (`Cache-Control: no-cache`) because the modules import each other without a version
 tag. `pyproject.toml` lists the nested folders in its package data.
-`<html>` carries `.b5-ui` because the progress map reads its colours and fonts from the
-root element. `app.js` is an ES module that imports the library:
+The dashboard uses `<html class="b5-ui b5-dashboard">` and loads `b5-ui.css`,
+`download-designs.css` and `dashboard.css` in that order. The last sheet
+uses CSS `@scope` on this root. It combines the responsive layout, controls,
+game artwork and data views in cascade order. Edit `src/dashboard/` here.
+
+The server inserts the static HTML from `dashboard-fragments.json` before
+rendering its own build and milestone data. This keeps the license, status
+symbols and circuit identical on first paint and after JavaScript starts.
+The browser imports `dashboard.js` for component behavior. The optional
+progress map and tree load their classic scripts in dependency order
+(`d3-hierarchy.min.js`, `progress-map.js`, `x360-tree.js`). The assets and
+the D3 license travel with the distribution.
+
+The application owns the following integrations.
 
 - Native selects marked `data-b5-select` replace the dashboard's former hand-built
   dropdown; menu filter groups replace its tabs and segmented toggles, with

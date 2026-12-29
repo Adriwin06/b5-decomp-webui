@@ -1,0 +1,53 @@
+:scope {
+  /* The app's names for the shared Paradise tokens (<html> carries .b5-ui). */
+  --bg: var(--b5-color-background);
+  --surface: var(--b5-color-surface);
+  --surface-2: #0e0c0c;
+  --surface-hover: var(--b5-color-hover);
+  --line: var(--b5-color-line);
+  --line-soft: #2a2322;
+  --text: var(--b5-color-text);
+  --muted: var(--b5-color-muted);
+  --faint: var(--b5-color-faint);
+  --red: var(--b5-color-red);
+  --red-bright: var(--b5-color-red);
+  --red-deep: var(--b5-color-red-deep);
+  --gold: var(--b5-color-gold);
+  --amber: var(--b5-color-gold);
+  --font-display: var(--b5-font-display);
+  --font-head: var(--b5-font-head);
+  --font-body: var(--b5-font-body);
+  --font-mono: var(--b5-font-mono);
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+  --radius: 0;
+
+  /* Data colours: progress states on the rings, legends, maps and charts. Red and gold
+     are the shared ones; green, blue and purple stay saturated so states stay apart.
+     progress-map.js reads these from here. */
+  --green: #6fcf57;
+  --blue: #57a8e0;
+  --purple: #b294df;
+  --orange: #d7742a;
+  --grey: #4a423b;
+  --dim: #2e2926;
+}
+
+:scope {
+  scroll-behavior: smooth;
+}
+
+/* ---------- Page ---------- */
+.wp-main {
+  padding-bottom: 64px;
+}
+
+.wp-section {
+  position: relative;
+  font-size: 14px;
+}
+
+/* Boards follow one another, and the section's introduction, with room to breathe. */
+.wp-body > .b5-panel--board,
+.wp-body > .bm-overview + .b5-panel--board {
+  margin-top: 28px;
+}

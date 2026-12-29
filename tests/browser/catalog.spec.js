@@ -14,7 +14,7 @@ test('catalog covers every reference family, provides source markup and loads th
   await catalog(page);
   await expect(page.locator('.catalog-card')).toHaveCount(40);
   await expect(page.locator('#catalog-total')).toHaveText('40 component families');
-  await expect(page.locator('#catalog-artwork .catalog-asset')).toHaveCount(28);
+  await expect(page.locator('#catalog-artwork .catalog-asset')).toHaveCount(38);
   await expect(page.locator('#counters')).toContainText('149 findings');
   await expect(page.locator('#menu-tabs').getByRole('tab', { name: 'Available in build' })).toBeVisible();
   await page.locator('#dropdowns').getByRole('combobox', { name: 'Status filter', exact: true }).click();

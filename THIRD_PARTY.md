@@ -27,12 +27,13 @@ glyphs and generates the font. It is framework code, covered by MIT.
 
 ## Burnout Paradise artwork
 
-All PNG files in `assets/`, along with `paradise-city.webp`, are original
+The game PNGs in `assets/` (excluding `burnoutdecomp-*`), `license-*.webp` and
+`paradise-city.webp` are original
 Burnout Paradise UI artwork. They retain their original ownership and are not
 covered by the framework's MIT license. No open-source license for this artwork
 is asserted here.
 
-These files were copied unchanged from `b5-decomp-server/web/assets/` and
+The original shared PNGs were copied unchanged from `b5-decomp-server/web/assets/` and
 `BP-work-server/bp_work_server/static/img/ui/`. The optimized Paradise City logo
 is the existing `b5-decomp-server` WebP; no new raster edits were made here.
 `assets/provenance.json` records the source path and SHA-256 of every imported
@@ -54,3 +55,23 @@ wrapper with `npm run assets:paint` after changing its source or geometry.
 
 `assets/icons.svg` and `assets/favicon.svg` (the B5 mark, first drawn for
 `b5-decomp-server`) are framework-authored vector code and are covered by MIT.
+
+## Reconstruction dashboard assets
+
+The source for the dashboard imports is BurnoutDecomp/BP-work-server,
+commit `d42b660`, under `bp_work_server/static/`. The raster hashes and
+original paths are in `assets/provenance.json`.
+
+- The seven `license-*.webp` texture sheets come from the Artist build's
+  B5LICENSERANK0–5 and B5LICENSEELITE bundles. They retain the game's ownership.
+- `phase-route.svg` and the circuit geometry are based on the Artist
+  AI.DAT, STREETDATA.DAT and WORLDCOL.BIN data. The original game data and
+  artwork remain outside the framework license.
+- `burnoutdecomp-*` images and favicon use the project's V2.1 mark.
+  They are project branding, outside the MIT license.
+- `motorsport.svg` and `beta-skyline.svg` come from the dashboard's
+  original interface artwork.
+
+The optional map uses d3-hierarchy 3.1.2, copyright 2010–2021 Mike Bostock.
+Its distribution and original permission notice ship together in
+`d3-hierarchy.min.js` and `d3-hierarchy.LICENSE`.

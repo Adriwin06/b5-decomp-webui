@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.2.0 — Unreleased
+## 0.2.1
+
+- Add the opt-in reconstruction dashboard preset, its assets, server HTML
+  fragments, TypeScript declarations and interactive gallery example.
+- Share the license, history chart, roadmap, build picker, ticker, progress
+  map and tree through the library distribution.
+- Keep the core CSS and JavaScript independent of the dashboard preset.
+
+## 0.2.0
 
 The first version adopted by both dashboards. Paradise Online (b5-decomp-server) is
 the reference look: its page now renders from this library unchanged, and the decomp

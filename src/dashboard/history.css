@@ -1,0 +1,175 @@
+/* ---------- Evolution ---------- */
+.evo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 20px;
+}
+
+/* a rule between the range and the scale, so two active paints never touch */
+.evo-controls > .b5-filter-group + .b5-filter-group {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.evo-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 12px 0 10px;
+}
+
+.evo-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.evo-group-name {
+  margin-right: 2px;
+  color: var(--muted);
+  font: 10px/1.6 var(--font-mono);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.evo-chip .sw,
+.evo-legend .sw,
+.evo-tip .sw {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  clip-path: polygon(2px 0, 100% 0, calc(100% - 2px) 100%, 0 100%);
+}
+
+.evo-chip .sw {
+  opacity: 0.3;
+}
+
+.evo-chip.on .sw {
+  opacity: 1;
+}
+
+.evo-chip:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.evo-chart {
+  position: relative;
+  min-height: 120px;
+}
+
+.evo-chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.evo-grid {
+  stroke: var(--line-soft);
+  stroke-width: 1;
+}
+
+.evo-grid.evo-month {
+  stroke: var(--line);
+  stroke-dasharray: 2 4;
+}
+
+.evo-axis {
+  fill: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.evo-line {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 0.15s;
+}
+
+.evo-line.dim {
+  opacity: 0.16;
+}
+
+.evo-cross {
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+  pointer-events: none;
+}
+
+.evo-mark {
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.evo-tip {
+  position: absolute;
+  z-index: 3;
+  min-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid var(--b5-color-edge);
+  border-top: 2px solid var(--red);
+  background: rgba(12, 11, 11, 0.97);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.evo-tip-head {
+  margin-bottom: 5px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.evo-tip-commit {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+
+.evo-tip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  line-height: 1.5;
+}
+
+.evo-tip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.evo-tip-value {
+  color: var(--text);
+}
+
+.evo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.evo-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+}
+
+.evo-legend-values {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}

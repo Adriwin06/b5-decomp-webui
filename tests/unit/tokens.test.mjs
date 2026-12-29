@@ -35,7 +35,11 @@ test('all imported assets retain their provenance hashes and are shipped unchang
   assert.deepEqual(manifest.map(asset => asset.file).sort(), imported.sort());
   assert.equal(new Set(manifest.map(asset => asset.file)).size, manifest.length);
   for (const { file, source, sha256 } of manifest) {
-    assert.match(source, /^(b5-decomp-server\/web\/assets|BP-work-server\/bp_work_server\/static\/img\/ui|https:\/\/raw\.githubusercontent\.com\/google\/fonts\/main\/ofl\/oswald)\//);
+    if (file.startsWith('license-') || file.startsWith('burnoutdecomp-')) {
+      assert.equal(source, 'BP-work-server/bp_work_server/static/' + file.replace(/^license-/, 'licenses/'));
+    } else {
+      assert.match(source, /^(b5-decomp-server\/web\/assets|BP-work-server\/bp_work_server\/static\/img\/ui|https:\/\/raw\.githubusercontent\.com\/google\/fonts\/main\/ofl\/oswald)\//);
+    }
     const contents = await readFile(path.join(root, 'assets', file));
     assert.equal(createHash('sha256').update(contents).digest('hex'), sha256, file);
     assert.deepEqual(await readFile(path.join(root, 'dist/assets', file)), contents);
