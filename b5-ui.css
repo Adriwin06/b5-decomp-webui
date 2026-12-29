@@ -1,4 +1,4 @@
-/* b5-decomp-webui v0.2.0 | Code: MIT | Artwork: see THIRD_PARTY.md */
+/* b5-decomp-webui v0.2.1 | Code: MIT | Artwork: see THIRD_PARTY.md */
 @layer b5.tokens, b5.base, b5.components, b5.downloads, b5.utilities;
 @layer b5.tokens {
   :where(.b5-ui) {

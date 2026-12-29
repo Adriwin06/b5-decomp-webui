@@ -158,5 +158,55 @@
         "file":  "paradise-city.webp",
         "source":  "b5-decomp-server/web/assets/paradise-city.webp",
         "sha256":  "a5614ee25f2ad03bd269e0fd5af3c28fdbdd3dc221bc556f460aeb15c50dd9ba"
+    },
+    {
+        "file":  "burnoutdecomp-icon-v2.1.png",
+        "source":  "BP-work-server/bp_work_server/static/burnoutdecomp-icon-v2.1.png",
+        "sha256":  "b8bdc51225ee319aab9ec061995faf4449e639d028ba4f34c8d1c477b5f6553b"
+    },
+    {
+        "file":  "burnoutdecomp-mark-v2.1.png",
+        "source":  "BP-work-server/bp_work_server/static/burnoutdecomp-mark-v2.1.png",
+        "sha256":  "4fe579117fa287fe47ccc53bf41e07e990cb80b146147b1aade2880e0ff991ed"
+    },
+    {
+        "file":  "burnoutdecomp-social-v2.1.png",
+        "source":  "BP-work-server/bp_work_server/static/burnoutdecomp-social-v2.1.png",
+        "sha256":  "1fd2efce8be245225c89b07029e84b017ae8658ed7ac1142e9a37589727da368"
+    },
+    {
+        "file":  "license-a.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/a.webp",
+        "sha256":  "54ea6f52f8ffcd2f08e036b03fa21cc65da42d71792f17d0905c159cc2081041"
+    },
+    {
+        "file":  "license-b.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/b.webp",
+        "sha256":  "8423b91d98864cbd03e764d0b449bc8c56b13725858a2a6c079b3b6689b3d708"
+    },
+    {
+        "file":  "license-burnout.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/burnout.webp",
+        "sha256":  "937f548996b33ee64a4f2a47b276a3c8fae59de289a8e93c4730415e26483b07"
+    },
+    {
+        "file":  "license-c.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/c.webp",
+        "sha256":  "aec95a0a100ae665965d3adfa39da5ba87f65b9cdc20eb27d346d2ca97e04a3f"
+    },
+    {
+        "file":  "license-d.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/d.webp",
+        "sha256":  "c2c3ce5f9c5018070993bfdaf9ae644a39853b9a7d9f071842e5685ccf3c37f7"
+    },
+    {
+        "file":  "license-elite.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/elite.webp",
+        "sha256":  "bd13cecccb2d7dbd727279f38cd85adad7dbc13dd1187e492fcba7569209d347"
+    },
+    {
+        "file":  "license-learner.webp",
+        "source":  "BP-work-server/bp_work_server/static/licenses/learner.webp",
+        "sha256":  "e2e6c62ff1423f22a5c3156193ee47566c332f24120ff91c095e60d1dddd161a"
     }
 ]
